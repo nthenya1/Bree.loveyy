@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My GF</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body, html { margin: 0; padding: 0; height: 100%; font-family: 'Dancing Script', cursive; }
+body { background-color: #fff0f5; color: #ff69b4; display: flex; justify-content: center; align-items: center; flex-direction: column; text-align: center; font-weight: 500; }
+
+button {
+  background-color: #ffb6c1;
+  color: #fff;
+  font-weight: 500;
+  font-size: 16px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 10px;
+  margin: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover { background-color: #ff69b4; color: #fff; }
+
+#main { width: 100%; height: 100%; flex-direction: column; align-items: stretch; display: none; }
+.tabs { display: flex; justify-content: center; background-color: #ffe4e1; border-bottom: 3px solid #ffb6c1; }
+.tab { flex: 1; padding: 15px 0; font-size: 18px; font-weight: 500; cursor: pointer; color: #ff69b4; border-right: 2px solid #ffb6c1; transition: 0.3s; }
+.tab:last-child { border-right: none; }
+.tab:hover, .tab.active { background-color: #ffb6c1; color: #fff; }
+
+.content { display: none; padding: 40px; text-align: left; flex: 1; overflow-y: auto; color: #ff69b4; position: relative; }
+
+#loveText {
+  background-color: #ffb6c1;
+  color: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+#heart button { margin-top: 50px; }
+
+#joy {
+  background-color: #98fb98; /* light green */
+  color: #ff0000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 50px;
+  font-weight: 500;
+  position: relative;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Dancing Script', cursive;
+}
+
+/* ANIMATIONS FOR LOVE & CHRISTMAS DECOR */
+.love, .snowflake, .xmas { position: absolute; top: -50px; user-select: none; animation-name: fall; animation-timing-function: linear; animation-iteration-count: infinite; }
+.love { color: #ff69b4; font-size: 24px; }
+.snowflake { color: #fff; font-size: 24px; }
+.xmas { font-size: 28px; }
+
+@keyframes fall { 0% { top: -50px; } 100% { top: 110%; } }
+
+</style>
+</head>
+<body>
+
+<!-- INTRO PAGE -->
+<div id="intro">
+  <h2>Hey Bree 💖</h2>
+  <h1>Before you enter…</h1>
+  <p>Are you ready to smile a little?</p>
+  <button onclick="start()">Yes</button>
+  <button onclick="start()">Definitely</button>
+</div>
+
+<!-- MAIN PAGE -->
+<div id="main">
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('love', this)">Love</div>
+    <div class="tab" onclick="showTab('heart', this)">Heart</div>
+    <div class="tab" onclick="showTab('joy', this)">Joy</div>
+  </div>
+
+  <!-- LOVE TAB -->
+  <div id="love" class="content">
+    <div id="loveText">
+      y'know..sometimes I do catch myself wondering how I got so lucky to find you in this world na i just can't help but smile and be grateful for you..you're so beautiful mama you're loving and caring na you always make me wanna be a better person and not because anyone's making me but because I want you to see the very best of me.. you're amazing and one of the best parts of my life right now and just thinking about you instantly makes my day better, and I catch myself smiling because you’re like always on my mind, being with you makes everything feel easier, lighter  and safe.. you just make even the tiniest of things feel special.. I love how it feels to just be around you.. it always feels right..you matter to me and everything about you makes me so happy and all I want is to be the reason you feel as loved and cherished as you make me feel every single day!.. I love you forever and I'm so thankful to have you in my life❤
+    </div>
+  </div>
+
+  <!-- HEART TAB -->
+  <div id="heart" class="content">
+    <button onclick="playSong()">Play Song 🎵</button>
+    <p style="margin-top:20px; font-size:18px; color:#ff69b4;">Song that reminds me of you</p>
+    <audio id="song" src="your-song.mp3"></audio>
+  </div>
+
+  <!-- JOY TAB -->
+  <div id="joy" class="content">
+    🎄 Merry Christmas 🎄
+  </div>
+</div>
+
+<script>
+function start() {
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('main').style.display = 'flex';
+  showTab('love', document.querySelector('.tab.active'));
+}
+
+function showTab(tabId, element) {
+  document.querySelectorAll('.content').forEach(c => c.style.display = 'none');
+  const tab = document.getElementById(tabId);
+  tab.style.display = 'flex';
+
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  element.classList.add('active');
+
+  if(tabId === 'joy') {
+    createJoyDecor();
+  } else {
+    createLoveDecor(tab);
+  }
+}
+
+function playSong() {
+  document.getElementById('song').play();
+}
+
+// Falling hearts for Love/Heart tabs
+function createLoveDecor(container) {
+  container.querySelectorAll('.love').forEach(e => e.remove());
+  for(let i=0;i<30;i++){
+    const heart = document.createElement('div');
+    heart.classList.add('love');
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.fontSize = 12 + Math.random() * 20 + 'px';
+    heart.style.animationDuration = 5 + Math.random() * 5 + 's';
+    heart.innerHTML = '❤';
+    container.appendChild(heart);
+  }
+}
+
+// Christmas decorations for Joy tab
+function createJoyDecor() {
+  const joy = document.getElementById('joy');
+  joy.innerHTML = '🎄 Merry Christmas 🎄';
+  for(let i=0;i<40;i++){
+    // Snowflakes
+    const snow = document.createElement('div');
+    snow.classList.add('snowflake');
+    snow.style.left = Math.random() * 100 + '%';
+    snow.style.fontSize = 10 + Math.random() * 25 + 'px';
+    snow.style.animationDuration = 4 + Math.random() * 5 + 's';
+    snow.innerHTML = '❄';
+    joy.appendChild(snow);
+
+    // Hearts
+    const heart = document.createElement('div');
+    heart.classList.add('love');
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.fontSize = 12 + Math.random() * 20 + 'px';
+    heart.style.animationDuration = 5 + Math.random() * 5 + 's';
+    heart.innerHTML = '❤';
+    joy.appendChild(heart);
+
+    // Christmas emojis
+    const xmas = document.createElement('div');
+    xmas.classList.add('xmas');
+    xmas.style.left = Math.random() * 100 + '%';
+    xmas.style.fontSize = 20 + Math.random() * 20 + 'px';
+    xmas.style.animationDuration = 6 + Math.random() * 6 + 's';
+    const emojis = ['🎁','✨','🎅','🎄'];
+    xmas.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+    joy.appendChild(xmas);
+  }
+}
+</script>
+
+</body>
+</html>
